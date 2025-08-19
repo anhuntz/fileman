@@ -2,13 +2,13 @@
 
 #include "FileManBPLibrary.h"
 #include "FileMan.h"
-#include "HAL/FileManagerGeneric.h"
+#include "HAL/FileManager.h"
 
 bool UFileManBPLibrary::DeleteFile(FString FileName) {
 	IPlatformFile& PlatformFile = FPlatformFileManager::Get().GetPlatformFile();
 
 	if (PlatformFile.FileExists(*FileName))
-		return FFileManagerGeneric::Get().Delete(*FileName);
+		return IFileManager::Get().Delete(*FileName);
 	else
 		return false;
 }
